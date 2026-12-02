@@ -870,7 +870,7 @@ function applyMaterials(){
 applyMaterials();
 
 /* ---------- views ---------- */
-const VIEWS={brow:[.05,.75,1],end:[1,.25,.75],temple:[1,.18,-.35],lens:[.12,.04,1]};
+const VIEWS={brow:[.05,.75,1],end:[1,.25,.75],temple:[1,.18,-.35],lens:[-1,.12,1] /* lens: 45° from the front-left, near temple visible */};
 let camGoal=null,resumeT=0,mode='home',baseDist=420;
 const fit=(w,h)=>{const a=w/h;baseDist=Math.max(mode==='home'?362:305,493/a); // 1.5x larger than before, capped to fit the stage at every angle
   if(mode==='home'){controls.minDistance=baseDist/2;controls.maxDistance=baseDist}else{controls.minDistance=baseDist*.65;controls.maxDistance=baseDist*1.6}} /* product page: zoom in limited to ~1.5x */;
