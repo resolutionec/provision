@@ -24,4 +24,5 @@ Conventions:
 - Default colourway: Bone / Gold. Frame + Metal options only; the lens is fixed to grey.
 - Don't trace or copy other brands' frame designs. Pro-Vision's own designs are fine.
 - Verify visual changes by rendering in headless Chrome (desktop 1280 and mobile 390) before publishing. Check for horizontal overflow.
+- Test with the real fonts. The sandbox can't reach Google Fonts, so headless Chrome falls back to a stand-in typeface and text measurements (button centring, wraps, widths) come out wrong. Call `tools/test/real-fonts.js` on the page before `goto`, wait for `document.fonts.ready`, and confirm Courier Prime and League Spartan are in the loaded font list. See README › Testing.
 - After each change: commit, push to `origin main`, and republish the claude.ai preview artifact.

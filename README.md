@@ -27,5 +27,20 @@ League Spartan for headings, Courier Prime for text, and a warm cream gallery wa
 - Workshop photographs, the president's portrait, and the factory film
 - Pro-Vision's own copy for Atelier and Process (the current text is a draft)
 
+## Testing
+Check visual changes in headless Chrome (Playwright, SwiftShader WebGL) at desktop 1280 px and mobile 390 px, and check for horizontal overflow. Serve the folder over HTTP (e.g. `python3 -m http.server`).
+
+**Load the real fonts first.** The test sandbox usually can't reach Google Fonts, so headless Chrome falls back to a stand-in typeface. Text measured that way (button centring, line wraps, label widths) is off by a few pixels from what visitors see. `tools/test/real-fonts.js` routes the Google Fonts request to local copies of Courier Prime and League Spartan:
+
+```js
+// once: npm i @fontsource/courier-prime @fontsource/league-spartan   (next to playwright)
+await require('./tools/test/real-fonts.js')(page);   // before page.goto
+await page.goto(url);
+await page.evaluate(() => document.fonts.ready);
+// confirm: the loaded list must include Courier Prime and League Spartan
+await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family));
+```
+If the fonts aren't installed next to the test script, pass their folder: `realFonts(page, { from: '/path/with/node_modules' })`, or set `FONTSOURCE_FROM`.
+
 ## Run locally
 Open `index.html` through any static server, e.g. `npx serve .`.
